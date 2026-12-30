@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: solomon-commercial
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: LICENSE_SECRET
+        generateValue: true

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solomon - الأسعار</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",sans-serif;background:#0b1220;color:#e6edf7;margin:0;padding:24px}
+  nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  nav a{padding:8px 14px;border-radius:10px;background:#1b2740;color:#9fb3d1;text-decoration:none}
+  nav a.on{background:#2563eb;color:#fff}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .plan{background:#111a2e;border-radius:16px;padding:22px;border:1px solid #243454}
+  .plan.hot{border-color:#2563eb}
+  .price{font-size:34px;font-weight:700;margin:10px 0}
+  ul{padding-inline-start:18px;color:#9fb3d1;line-height:1.9}
+  input{width:100%;padding:10px;border-radius:8px;border:1px solid #243454;background:#0b1220;color:#fff;margin:8px 0}
+  button{width:100%;padding:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+  .msg{margin-top:8px;color:#34d399;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">الحاسبة</a>
+  <a href="/admin.html">الأرباح</a>
+  <a class="on" href="/pricing.html">الأسعار</a>
+  <a href="/index.html">الموقع</a>
+</nav>
+<h1>الباقات</h1>
+<div class="plans">
+  <div class="plan"><h2>Indie</h2><div class="price">$49</div><ul><li>ترخيص لمستخدم واحد</li><li>حاسبة الربح والموبايل</li><li>تحديثات لمدة سنة</li></ul><button data-tier="INDIE">اشترِ Indie</button></div>
+  <div class="plan hot"><h2>Pro</h2><div class="price">$149</div><ul><li>كل ما في Indie</li><li>لوحة الأرباح الكاملة</li><li>دعم أولوية</li></ul><button data-tier="PRO">اشترِ Pro</button></div>
+  <div class="plan"><h2>Agency White-Label</h2><div class="price">$499</div><ul><li>كل ما في Pro</li><li>إزالة العلامة التجارية</li><li>عدد غير محدود من العملاء</li></ul><button data-tier="AGENCY">اشترِ Agency</button></div>
+</div>
+<div class="plan" style="margin-top:20px">
+  <label>بريدك الإلكتروني لاستلام الترخيص</label>
+  <input id="email" type="email" placeholder="you@example.com">
+  <p class="msg" id="msg"></p>
+</div>
+<script>
+document.querySelectorAll('button[data-tier]').forEach(btn => btn.addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('msg');
+  const res = await fetch('/api/v3/license/buy-intent', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({tier: btn.dataset.tier, email})
+  });
+  const data = await res.json();
+  msg.style.color = res.ok ? '#34d399' : '#f87171';
+  msg.textContent = res.ok ? 'تم استلام طلبك، سنتواصل معك على ' + email : (data.error || 'خطأ');
+}));
+</script>
+</body>
+</html>

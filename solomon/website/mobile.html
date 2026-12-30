@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Solomon">
+<meta name="theme-color" content="#0b1220">
+<title>Solomon - حاسبة الأرباح</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1220;color:#e6edf7;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  nav{display:flex;gap:6px;padding:10px;background:#111a2e;position:sticky;top:0}
+  nav a{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:#1b2740;color:#9fb3d1;text-decoration:none;font-size:13px}
+  nav a.on{background:#2563eb;color:#fff}
+  main{padding:16px;max-width:520px;margin:auto}
+  h1{font-size:22px;margin:8px 0 14px}
+  .card{background:#111a2e;border-radius:16px;padding:16px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:#9fb3d1;margin:10px 0 4px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #243454;background:#0b1220;color:#fff;font-size:17px}
+  button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:#1b2740;border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:20px;margin-top:4px}
+  .ok{color:#34d399}.bad{color:#f87171}
+  .muted{color:#7c8db0;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="on" href="/">الحاسبة</a>
+  <a href="/admin.html">الأرباح</a>
+  <a href="/pricing.html">الأسعار</a>
+  <a href="/index.html">الموقع</a>
+</nav>
+<main>
+  <h1>حاسبة الربح الفورية</h1>
+  <div class="card">
+    <label for="price">سعر البيع (USD)</label>
+    <input id="price" type="number" inputmode="decimal" min="0" value="25">
+    <label for="cost">التكلفة للوحدة (USD)</label>
+    <input id="cost" type="number" inputmode="decimal" min="0" value="10">
+    <label for="units">عدد الوحدات</label>
+    <input id="units" type="number" inputmode="numeric" min="0" value="100">
+    <button id="calc">احسب الآن</button>
+    <p id="err" class="muted bad"></p>
+  </div>
+  <div class="card kpis">
+    <div class="kpi">الإيراد<b id="rev">-</b></div>
+    <div class="kpi">التكلفة<b id="cost2">-</b></div>
+    <div class="kpi">الربح<b id="profit" class="ok">-</b></div>
+    <div class="kpi">الهامش<b id="margin">-</b></div>
+  </div>
+  <p class="muted">أضف هذه الصفحة للشاشة الرئيسية من متصفح Safari أو Chrome لفتحها كتطبيق.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+async function calc() {
+  $('err').textContent = '';
+  const body = {price: $('price').value, cost: $('cost').value, units: $('units').value};
+  const res = await fetch('/api/v3/mobile/instant-calculator', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  if (!res.ok) { $('err').textContent = data.error || 'خطأ في الإدخال'; return; }
+  $('rev').textContent = fmt(data.revenue);
+  $('cost2').textContent = fmt(data.cost);
+  $('profit').textContent = fmt(data.profit);
+  $('profit').className = data.profit >= 0 ? 'ok' : 'bad';
+  $('margin').textContent = data.margin_pct + '%';
+}
+$('calc').addEventListener('click', calc);
+calc();
+</script>
+</body>
+</html>
