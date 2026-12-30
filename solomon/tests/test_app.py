@@ -76,3 +76,16 @@ def test_pages_served(client):
         assert client.get(f"/{page}").status_code == 200
     assert client.get("/../app/__init__.py").status_code == 404
     assert client.get("/health").get_json()["status"] == "ok"
+
+
+def test_intents_persist_in_sqlite(tmp_path):
+    from app.services.storage import IntentStore
+    db = tmp_path / "t.db"
+    IntentStore(str(db)).add("PRO", "a@b.co")
+    store = IntentStore(str(db))
+    assert store.count() == 1
+    assert store.list()[0]["tier"] == "PRO"
+
+
+def test_pitch_deck_served(client):
+    assert client.get("/pitch-deck.html").status_code == 200

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solomon v4.1 - Pitch Deck</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",sans-serif;background:#0b1220;color:#e6edf7;margin:0;padding:24px}
+  nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  nav a{padding:8px 14px;border-radius:10px;background:#1b2740;color:#9fb3d1;text-decoration:none}
+  .slide{background:linear-gradient(135deg,#111a2e,#1b2740);border-radius:18px;padding:40px;margin:0 auto 22px;max-width:900px;min-height:280px}
+  .slide h2{font-size:30px;margin-top:0;color:#fff}
+  .slide p,.slide li{color:#c3d0e6;font-size:18px;line-height:1.8}
+  .big{font-size:44px;font-weight:700;color:#34d399}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .box{background:#0b1220;border-radius:12px;padding:16px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/index.html">الرئيسية</a>
+  <a href="/pricing.html">الأسعار</a>
+  <a href="/">الحاسبة</a>
+  <a href="/admin.html">الأرباح</a>
+</nav>
+
+<section class="slide">
+  <h2>Solomon v4.1 - Commercial Edition</h2>
+  <p>منصة حساب الأرباح والتراخيص، تعمل على الويب والهاتف (iOS وAndroid) من مكان واحد.</p>
+</section>
+
+<section class="slide">
+  <h2>المشكلة</h2>
+  <ul>
+    <li>أصحاب المتاجر الصغيرة يحسبون الأرباح يدوياً أو في جداول متفرقة.</li>
+    <li>لا توجد أداة بسيطة تعمل من الهاتف وتعطي الهامش فوراً.</li>
+    <li>الأدوات الكبيرة مكلفة وتحتاج شهوراً للتعلّم.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>الحل</h2>
+  <ul>
+    <li>حاسبة ربح فورية: الإيراد، التكلفة، الربح، الهامش.</li>
+    <li>تطبيق موبايل من المتصفح يُضاف للشاشة الرئيسية.</li>
+    <li>لوحة إدارة لإصدار التراخيص ومتابعة الطلبات.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>نموذج الإيراد</h2>
+  <div class="grid">
+    <div class="box"><h3>Indie</h3><div class="big">$49</div>مستخدم واحد</div>
+    <div class="box"><h3>Pro</h3><div class="big">$149</div>لوحة كاملة ودعم</div>
+    <div class="box"><h3>Agency</h3><div class="big">$499</div>White-Label</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>الحماية الفكرية</h2>
+  <ul>
+    <li>ترخيص تجاري مغلق (All Rights Reserved).</li>
+    <li>مفاتيح ترخيص موقّعة بـ HMAC-SHA256 تمنع التزوير.</li>
+    <li>حماية DMCA ضد النسخ غير المصرّح به.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>الخطوات القادمة</h2>
+  <ul>
+    <li>ربط بوابة دفع (Stripe / Paddle) لتحويل طلبات الشراء إلى مبيعات.</li>
+    <li>ربط مصادر بيانات حية للأرباح عبر API.</li>
+    <li>إطلاق تطبيق Expo الأصلي على App Store وGoogle Play.</li>
+  </ul>
+</section>
+</body>
+</html>
